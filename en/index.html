@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>OneGPO User Manual</title>
+    <meta name="description" content="OneGPO User Manual: feature-by-feature instructions with demo videos" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="../vendor/docsify/themes/vue.css" />
+  </head>
+  <body>
+    <div id="app">Loading…</div>
+    <script>
+      window.$docsify = {
+        name: 'OneGPO User Manual',
+        repo: 'OneGPO/OneGPO-Docs',
+        loadSidebar: true,
+        loadNavbar: true,
+        subMaxLevel: 2,
+        auto2top: true,
+        homepage: 'README.md',
+        copyCode: { buttonText: 'Copy' },
+        zoomImage: { background: 'rgba(0, 0, 0, .75)' },
+        search: {
+          placeholder: 'Search the manual…',
+          noData: 'Nothing found',
+          paths: 'auto',
+          depth: 3,
+          maxAge: 86400000,
+        },
+      }
+    </script>
+    <!-- Dependencies are vendored under ../vendor, so the site works offline and behind a firewall -->
+    <script src="../vendor/docsify/docsify.min.js"></script>
+    <script src="../vendor/docsify/plugins/search.min.js"></script>
+    <script src="../vendor/docsify/plugins/zoom-image.min.js"></script>
+    <script src="../vendor/docsify/plugins/docsify-copy-code.min.js"></script>
+  </body>
+</html>
