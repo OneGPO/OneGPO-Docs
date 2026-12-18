@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <title>OneGPO 使用手册</title>
+    <meta name="description" content="OneGPO 使用手册：按功能模块整理的操作说明与 Demo 视频" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="vendor/docsify/themes/vue.css" />
+  </head>
+  <body>
+    <div id="app">正在加载文档…</div>
+    <script>
+      window.$docsify = {
+        name: 'OneGPO 使用手册',
+        repo: 'kangcheng1/OneGPO-Docs',
+        loadSidebar: true,
+        subMaxLevel: 2,
+        auto2top: true,
+        homepage: 'README.md',
+        copyCode: { buttonText: '复制' },
+        zoomImage: { background: 'rgba(0, 0, 0, .75)' },
+        search: {
+          placeholder: '搜索文档…',
+          noData: '没有找到内容',
+          paths: 'auto',
+          depth: 3,
+          maxAge: 86400000,
+        },
+      }
+    </script>
+    <!-- 依赖全部放在 vendor/ 下，离线与内网都能打开，不依赖任何 CDN -->
+    <script src="vendor/docsify/docsify.min.js"></script>
+    <script src="vendor/docsify/plugins/search.min.js"></script>
+    <script src="vendor/docsify/plugins/zoom-image.min.js"></script>
+    <script src="vendor/docsify/plugins/docsify-copy-code.min.js"></script>
+  </body>
+</html>

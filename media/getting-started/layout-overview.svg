@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="560" viewBox="0 0 1120 560" role="img"
+  aria-label="WeKnora 界面结构示意图：左侧导航栏、右侧工作区、底部使用手册与账号菜单">
+  <defs>
+    <style>
+      text { font-family: "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif; }
+      .t-title { font-size: 16px; font-weight: 600; fill: #1f2329; }
+      .t-item { font-size: 13px; fill: #31363f; }
+      .t-muted { font-size: 11px; fill: #8a8f99; }
+      .t-btn { font-size: 12px; font-weight: 600; fill: #ffffff; }
+      .t-card-title { font-size: 13px; font-weight: 600; fill: #1f2329; }
+      .t-card-body { font-size: 11px; fill: #6b7280; }
+      .stroke { stroke: #e7e9ec; }
+    </style>
+    <clipPath id="frame">
+      <rect x="0.5" y="0.5" width="1119" height="559" rx="12" />
+    </clipPath>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="1119" height="559" rx="12" fill="#ffffff" class="stroke" />
+
+  <g clip-path="url(#frame)">
+    <!-- 左侧导航栏 -->
+    <rect x="0" y="0" width="280" height="560" fill="#fafbfc" />
+    <line x1="280" y1="0" x2="280" y2="560" class="stroke" />
+
+    <!-- Logo -->
+    <circle cx="30" cy="34" r="9" fill="#0052d9" />
+    <text x="48" y="39" class="t-title">WeKnora</text>
+    <text x="232" y="39" class="t-muted">⌘K</text>
+
+    <!-- 导航项 -->
+    <g>
+      <rect x="12" y="62" width="256" height="32" rx="6" fill="#e8f1ff" />
+      <rect x="24" y="71" width="14" height="14" rx="4" fill="#0052d9" />
+      <text x="48" y="82" class="t-item" fill="#0052d9" font-weight="600">任务</text>
+
+      <rect x="24" y="105" width="14" height="14" rx="4" fill="#c9ced8" />
+      <text x="48" y="116" class="t-item">定时任务</text>
+
+      <rect x="24" y="139" width="14" height="14" rx="4" fill="#c9ced8" />
+      <text x="48" y="150" class="t-item">新对话</text>
+
+      <rect x="24" y="173" width="14" height="14" rx="4" fill="#c9ced8" />
+      <text x="48" y="184" class="t-item">知识库</text>
+
+      <rect x="24" y="207" width="14" height="14" rx="4" fill="#c9ced8" />
+      <text x="48" y="218" class="t-item">智能体</text>
+
+      <rect x="24" y="241" width="14" height="14" rx="4" fill="#c9ced8" />
+      <text x="48" y="252" class="t-item">外部智能体</text>
+
+      <rect x="24" y="275" width="14" height="14" rx="4" fill="#c9ced8" />
+      <text x="48" y="286" class="t-item">共享空间</text>
+
+      <rect x="24" y="309" width="14" height="14" rx="4" fill="#c9ced8" />
+      <text x="48" y="320" class="t-item">订阅市场</text>
+
+      <rect x="24" y="343" width="14" height="14" rx="4" fill="#c9ced8" />
+      <text x="48" y="354" class="t-item">控制台</text>
+    </g>
+
+    <line x1="12" y1="378" x2="268" y2="378" class="stroke" />
+    <text x="20" y="398" class="t-muted">历史会话（按来源筛选、按日期分组）</text>
+
+    <!-- 底部：使用手册 + 账号 -->
+    <line x1="0" y1="452" x2="280" y2="452" class="stroke" />
+    <rect x="12" y="462" width="256" height="34" rx="6" fill="#eef4ff" />
+    <circle cx="31" cy="479" r="8" fill="#0052d9" />
+    <text x="48" y="484" class="t-item" fill="#0052d9" font-weight="600">使用手册</text>
+    <text x="196" y="484" class="t-muted">帮助中心</text>
+
+    <circle cx="31" cy="521" r="11" fill="#dfe3ea" />
+    <text x="28" y="525" class="t-muted" fill="#5b6270">K</text>
+    <text x="48" y="518" class="t-item">账号</text>
+    <text x="48" y="532" class="t-muted">工作区 · 角色</text>
+
+    <!-- 右侧主区域 -->
+    <rect x="280" y="0" width="840" height="56" fill="#ffffff" />
+    <line x1="280" y1="56" x2="1120" y2="56" class="stroke" />
+    <text x="308" y="35" class="t-title">知识库</text>
+    <text x="372" y="35" class="t-muted">管理并组织知识库，支持文档型与问答型</text>
+
+    <rect x="948" y="15" width="120" height="28" rx="6" fill="#0052d9" />
+    <text x="982" y="34" class="t-btn">新建知识库</text>
+
+    <!-- 内容卡片 -->
+    <rect x="308" y="84" width="360" height="180" rx="8" fill="#ffffff" class="stroke" />
+    <text x="328" y="112" class="t-card-title">Replenishment</text>
+    <rect x="328" y="124" width="52" height="18" rx="9" fill="#e8f1ff" />
+    <text x="337" y="137" class="t-muted" fill="#0052d9">Wiki</text>
+    <text x="328" y="162" class="t-card-body">补货业务知识：文档、Wiki 页面与图谱</text>
+    <rect x="328" y="182" width="300" height="8" rx="4" fill="#f0f2f5" />
+    <rect x="328" y="198" width="240" height="8" rx="4" fill="#f0f2f5" />
+    <text x="328" y="240" class="t-muted">文档 128 · 标签 6 · 已共享 2 个空间</text>
+
+    <rect x="692" y="84" width="360" height="180" rx="8" fill="#ffffff" class="stroke" />
+    <text x="712" y="112" class="t-card-title">PDC Business</text>
+    <rect x="712" y="124" width="52" height="18" rx="9" fill="#e8f1ff" />
+    <text x="721" y="137" class="t-muted" fill="#0052d9">Wiki</text>
+    <text x="712" y="162" class="t-card-body">备件计划与运营领域的 Wiki 知识库</text>
+    <rect x="712" y="182" width="300" height="8" rx="4" fill="#f0f2f5" />
+    <rect x="712" y="198" width="180" height="8" rx="4" fill="#f0f2f5" />
+    <text x="712" y="240" class="t-muted">文档 64 · 标签 3 · 图谱已生成</text>
+
+    <!-- 视图说明 -->
+    <rect x="308" y="292" width="744" height="120" rx="8" fill="#f7f9fc" />
+    <text x="332" y="322" class="t-card-title">知识库内的四个视图</text>
+    <g class="t-card-body">
+      <text x="332" y="348">文档：文件夹树 / 标签 / 批量操作 / 分块编辑</text>
+      <text x="332" y="372">Wiki：自动生成的 Markdown 页面，可编辑与回滚</text>
+      <text x="572" y="348">图谱：当前库区的知识图谱</text>
+      <text x="572" y="372">总图谱：多个库区合并，同名实体跨库连线</text>
+    </g>
+
+    <text x="308" y="452" class="t-muted">① 左侧导航按角色过滤，管理员及以上才能看到任务 / 定时任务 / 外部智能体 / 共享空间</text>
+    <text x="308" y="476" class="t-muted">② 控制台仅工作区所有者可见；系统分组仅平台系统管理员可见</text>
+    <text x="308" y="500" class="t-muted">③ 底部「使用手册」随时打开帮助中心（⌘K / Ctrl+K 也可全局搜索）</text>
+  </g>
+</svg>
