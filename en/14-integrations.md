@@ -40,7 +40,7 @@
 3. Call the chat endpoint (streaming in this example):
 
 ```bash
-curl --location "http://localhost:28080/api/v1/agent-chat/<session_id>" \
+curl --location "http://onegpo.lenovo.com:32001/api/v1/agent-chat/<session_id>" \
   --header "X-API-Key: sk-xxxxx" \
   --header "Content-Type: application/json" \
   --data '{
@@ -78,7 +78,3 @@ curl --location "http://localhost:28080/api/v1/agent-chat/<session_id>" \
 
 1. Publishing integrations → IM, pick the channel (WeCom, Feishu, Lark, QQBot, Slack, Telegram, DingTalk, Mattermost, WeChat, CloudHub, … depending on the channels enabled).
 2. Fill in the callback URL and credentials and save; IM sessions appear as their own source in the conversation list and can be filtered.
-
----
-
-> This page is generated from the in-app user guide (`fe-master/src/views/help/helpContent.ts`) and stays in sync with the help centre inside the product.

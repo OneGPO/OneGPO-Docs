@@ -45,7 +45,3 @@
 2. Sharing a knowledge base requires both: the resource belongs to your workspace, and you are an administrator or editor of the target shared space.
 3. Agents are read-only when shared; one resource can be shared into several spaces with independent permissions.
 4. The initiator can change or cancel their own shares; a target-space administrator can cancel any share into that space.
-
----
-
-> This page is generated from the in-app user guide (`fe-master/src/views/help/helpContent.ts`) and stays in sync with the help centre inside the product.

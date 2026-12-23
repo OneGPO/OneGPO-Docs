@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Troubleshooting · OneGPO User Manual</title>
+  <meta name="description" content="Parsing, retrieval, graph, permission and task issues" />
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f5f6f8;
+      --card: #ffffff;
+      --text: #1f2328;
+      --muted: #667085;
+      --border: #e4e7ec;
+      --accent: #e1251b;
+      --accent-soft: #fff1f0;
+      --code-bg: #eff1f3;
+      --shadow: 0 8px 28px rgba(16, 24, 40, .06);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #14161a;
+        --card: #1d2026;
+        --text: #e6e8eb;
+        --muted: #98a2b3;
+        --border: #30343c;
+        --accent: #ff5a4f;
+        --accent-soft: #2c1a19;
+        --code-bg: #2a2e35;
+        --shadow: none;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.7;
+    }
+    .hero {
+      padding: 44px 20px 34px;
+      background: linear-gradient(135deg, var(--card), var(--accent-soft));
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-inner { max-width: 880px; margin: 0 auto; }
+    .eyebrow { margin: 0 0 8px; color: var(--accent); font-size: 13px; font-weight: 700; letter-spacing: .08em; }
+    h1 { margin: 0 0 8px; font-size: clamp(28px, 4vw, 38px); line-height: 1.25; }
+    .subtitle { margin: 0 0 22px; color: var(--muted); }
+    .search-box { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    #search {
+      flex: 1 1 260px;
+      max-width: 460px;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--card);
+      color: var(--text);
+      font: inherit;
+      outline: none;
+    }
+    #search:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+    #count { color: var(--muted); font-size: 13px; }
+    .wrap { max-width: 880px; margin: 26px auto 48px; padding: 0 20px; }
+    .faq-section {
+      margin: 0 0 18px;
+      padding: 22px 24px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+    }
+    h2 { margin: 0 0 14px; font-size: 20px; }
+    h3 { margin: 18px 0 10px; font-size: 16px; }
+    .faq-list { margin: 0; padding-left: 1.35em; }
+    .faq-list li { margin: 8px 0; padding-left: 2px; }
+    .faq-list li::marker { color: var(--accent); }
+    .note { margin: 10px 0; color: var(--muted); }
+    code {
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: var(--code-bg);
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: .92em;
+    }
+    .table-wrap { overflow-x: auto; margin-top: 8px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { padding: 10px 12px; border: 1px solid var(--border); text-align: left; vertical-align: top; }
+    th { background: var(--accent-soft); font-weight: 600; }
+    .empty { padding: 24px; text-align: center; color: var(--muted); }
+    footer { padding: 0 20px 36px; text-align: center; color: var(--muted); font-size: 12px; }
+    [hidden] { display: none !important; }
+    @media print {
+      .hero { padding: 0 0 16px; background: none; }
+      #search, #count { display: none; }
+      .faq-section { break-inside: avoid; box-shadow: none; }
+      body { background: #fff; color: #000; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">OneGPO User Manual</p>
+      <h1>Troubleshooting</h1>
+      <p class="subtitle">Parsing, retrieval, graph, permission and task issues</p>
+      <div class="search-box">
+        <input id="search" type="search" placeholder="Search questions or keywords…" aria-label="Search questions or keywords…" />
+        <span id="count"></span>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="faq-section"><h2>Knowledge bases and retrieval</h2><ul class="faq-list"><li class="faq-item">A document stays in parsing: check the parser configuration and backend logs, then cancel and reparse.</li><li class="faq-item">Nothing is retrieved: verify the index strategy and embedding model, adjust TopK and threshold, and use the end-to-end test.</li><li class="faq-item">Chunking changes have no effect: the strategy does not reindex automatically.</li></ul></section>
+<section class="faq-section"><h2>Wiki and graph</h2><ul class="faq-list"><li class="faq-item">The Wiki view is missing: enable Wiki in the indexing strategy first.</li><li class="faq-item">The graph is empty: confirm parsing finished and extraction succeeded; the global graph caps node counts.</li><li class="faq-item">A merge went wrong: merging cannot be undone, but pages can be rebuilt from a prior export.</li></ul></section>
+<section class="faq-section"><h2>Accounts and permissions</h2><ul class="faq-list"><li class="faq-item">Joining reports that the space is full: ask an administrator to raise the member limit.</li><li class="faq-item">An entry is invisible: usually a role limitation (tasks, routines and external agents need admin).</li><li class="faq-item">Cannot find the org chart: it lives at the bottom of the space panel in the account menu, not in the settings navigation.</li></ul></section>
+<section class="faq-section"><h2>Agents and tools</h2><ul class="faq-list"><li class="faq-item">An agent is unavailable: check that its model is ready and rerank, MCP and sandbox dependencies are available.</li><li class="faq-item">Sandbox tools fail: confirm the backend is enabled and the skill is installed into that sandbox image.</li><li class="faq-item">MCP tests fail: check the URL or command, credentials, network reachability and timeout settings.</li></ul></section>
+<section class="faq-section"><h2>Task assignments and announcements</h2><ul class="faq-list"><li class="faq-item">An assignment does not fire: confirm the trigger is enabled, the assignment is active, the time zone is right and the six-field cron is valid.</li><li class="faq-item">Runs are skipped: concurrency policy or the daily run and token budgets.</li><li class="faq-item">The execution history tab is missing: it is owner-only; administrators only see the assignments tab.</li><li class="faq-item">No announcement in the sidebar: the board only appears once a system administrator publishes one.</li><li class="faq-item">An external agent reports SSRF: add the internal address to the SSRF allowlist and retry.</li></ul></section>
+<section class="faq-section"><h2>Troubleshooting cheat sheet</h2><div class="table-wrap"><table><thead><tr><th>Symptom</th><th>Check first</th></tr></thead><tbody><tr><td>A document stays in parsing</td><td>Parser engine configuration, docreader logs; cancel and reparse if needed</td></tr><tr><td>Nothing is retrieved</td><td>Index strategy, embedding model, TopK / threshold; use the end-to-end test to inspect chunks</td></tr><tr><td>Chunking changes have no effect</td><td>Strategies do not reindex automatically — batch reparse or re-upload</td></tr><tr><td>The Wiki view is missing</td><td>Enable wiki in the indexing strategy and reparse</td></tr><tr><td>Cross-library alignment finds no candidates</td><td>The global graph needs entities, and different libraries need same-named or near-named entities; read-only members cannot save</td></tr><tr><td>An entry is missing</td><td>Role limitation (tasks / external agents need admin, the console needs owner, the system group needs a system administrator)</td></tr><tr><td>Cannot find the org chart</td><td>It sits at the bottom of the space panel in the account menu, not in the settings navigation</td></tr><tr><td>An assignment does not fire</td><td>Trigger enabled, assignment active, timezone, six-field cron</td></tr><tr><td>Runs are skipped</td><td>Concurrency policy, daily run count or token budget</td></tr><tr><td>An agent is unavailable</td><td>Model readiness, rerank / MCP / sandbox dependencies</td></tr><tr><td>Sandbox tools fail</td><td>Backend enabled, skill installed into that sandbox image</td></tr><tr><td>MCP tests fail</td><td>URL / command, credentials, network reachability, timeout and retries</td></tr><tr><td>An external agent reports SSRF</td><td>Add the internal address to the SSRF allowlist and retry</td></tr><tr><td>No announcement / download card in the sidebar</td><td>Announcements need a system administrator to publish; the card needs a package under <code>/downloads/</code> and non-Lite mode</td></tr></tbody></table></div></section>
+    <p class="empty" id="empty" hidden>No matching questions</p>
+  </main>
+  <footer>OneGPO Troubleshooting</footer>
+  <script>
+    (function () {
+      var input = document.getElementById('search')
+      var count = document.getElementById('count')
+      var empty = document.getElementById('empty')
+      var sections = Array.prototype.slice.call(document.querySelectorAll('.faq-section'))
+
+      function filter() {
+        var query = input.value.trim().toLowerCase()
+        var visible = 0
+        sections.forEach(function (section) {
+          var heading = section.querySelector('h2')
+          var headingMatch = heading && heading.textContent.toLowerCase().indexOf(query) !== -1
+          var items = Array.prototype.slice.call(section.querySelectorAll('.faq-item, tbody tr'))
+          var visibleItems = 0
+          if (!items.length) {
+            if (query && !headingMatch) {
+              section.hidden = true
+              return
+            }
+            section.hidden = false
+            visible += 1
+            return
+          }
+          items.forEach(function (item) {
+            var match = !query || headingMatch || item.textContent.toLowerCase().indexOf(query) !== -1
+            item.hidden = !match
+            if (match) visibleItems += 1
+          })
+          var tables = Array.prototype.slice.call(section.querySelectorAll('table'))
+          tables.forEach(function (table) {
+            table.parentElement.hidden = table.querySelectorAll('tbody tr:not([hidden])').length === 0
+          })
+          section.hidden = visibleItems === 0
+          if (visibleItems > 0) visible += visibleItems
+        })
+        empty.hidden = visible !== 0
+        count.textContent = query ? visible + '  results' : ''
+      }
+
+      input.addEventListener('input', filter)
+    })()
+  </script>
+</body>
+</html>

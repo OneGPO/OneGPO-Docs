@@ -78,7 +78,3 @@
 - Sessions can be pinned, renamed inline, cleared or batch deleted; a question outline jumps around long conversations.
 - Conversations export to Markdown; the list filters by source (Web / API / Task / Routine / IM / Embed).
 - With Long-term memory on, the assistant remembers preferences and facts; automatically extracted entries wait for your confirmation and live in Settings → My memory.
-
----
-
-> This page is generated from the in-app user guide (`fe-master/src/views/help/helpContent.ts`) and stays in sync with the help centre inside the product.

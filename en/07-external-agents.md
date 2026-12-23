@@ -34,7 +34,3 @@
 4. Set the timeout and whether responses stream, save, then click Test to confirm connectivity.
 5. In the agent editor switch Run mode to External agent, pick the registration and the session mode (persistent reuses context, per_run starts fresh).
 6. Internal addresses (container names, LAN IPs) must be added to Settings → SSRF allowlist (or the SSRF_WHITELIST environment variable) or they are rejected.
-
----
-
-> This page is generated from the in-app user guide (`fe-master/src/views/help/helpContent.ts`) and stays in sync with the help centre inside the product.

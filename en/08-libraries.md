@@ -50,7 +50,3 @@
 
 - Holds external web pages and online search results, clustered by page type and visually distinct from the other libraries.
 - All four libraries share the same Global graph, distinguished by node ring styles, and same-named entities are linked across libraries.
-
----
-
-> This page is generated from the in-app user guide (`fe-master/src/views/help/helpContent.ts`) and stays in sync with the help centre inside the product.

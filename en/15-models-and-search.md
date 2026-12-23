@@ -35,7 +35,3 @@
 
 - Supports DuckDuckGo, Bing, Google, Tavily, Baidu, Ollama, SearXNG, Keenable, Zhipu, Exa, Metaso and more.
 - An agent without its own provider falls back to the workspace default provider.
-
----
-
-> This page is generated from the in-app user guide (`fe-master/src/views/help/helpContent.ts`) and stays in sync with the help centre inside the product.

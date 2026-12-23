@@ -29,9 +29,5 @@
 ## Detailed steps: investigate runtime problems
 
 1. Settings → Runtime queues shows per-stage worker pools, concurrency governance and failed tasks, and lets you retry.
-2. Langfuse (http://localhost:3000 by default) traces agent runs, token usage and pipelines with traceparent propagation.
+2. Langfuse (ask an administrator to enable it and provide the URL) traces agent runs, token usage and pipelines with traceparent propagation.
 3. Settings → Version info shows the release, components and runtime environment, and checks for updates.
-
----
-
-> This page is generated from the in-app user guide (`fe-master/src/views/help/helpContent.ts`) and stays in sync with the help centre inside the product.

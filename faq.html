@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>常见问题 · OneGPO 使用手册</title>
+  <meta name="description" content="解析、检索、图谱、权限与任务排障" />
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f5f6f8;
+      --card: #ffffff;
+      --text: #1f2328;
+      --muted: #667085;
+      --border: #e4e7ec;
+      --accent: #e1251b;
+      --accent-soft: #fff1f0;
+      --code-bg: #eff1f3;
+      --shadow: 0 8px 28px rgba(16, 24, 40, .06);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #14161a;
+        --card: #1d2026;
+        --text: #e6e8eb;
+        --muted: #98a2b3;
+        --border: #30343c;
+        --accent: #ff5a4f;
+        --accent-soft: #2c1a19;
+        --code-bg: #2a2e35;
+        --shadow: none;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.7;
+    }
+    .hero {
+      padding: 44px 20px 34px;
+      background: linear-gradient(135deg, var(--card), var(--accent-soft));
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-inner { max-width: 880px; margin: 0 auto; }
+    .eyebrow { margin: 0 0 8px; color: var(--accent); font-size: 13px; font-weight: 700; letter-spacing: .08em; }
+    h1 { margin: 0 0 8px; font-size: clamp(28px, 4vw, 38px); line-height: 1.25; }
+    .subtitle { margin: 0 0 22px; color: var(--muted); }
+    .search-box { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    #search {
+      flex: 1 1 260px;
+      max-width: 460px;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--card);
+      color: var(--text);
+      font: inherit;
+      outline: none;
+    }
+    #search:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+    #count { color: var(--muted); font-size: 13px; }
+    .wrap { max-width: 880px; margin: 26px auto 48px; padding: 0 20px; }
+    .faq-section {
+      margin: 0 0 18px;
+      padding: 22px 24px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+    }
+    h2 { margin: 0 0 14px; font-size: 20px; }
+    h3 { margin: 18px 0 10px; font-size: 16px; }
+    .faq-list { margin: 0; padding-left: 1.35em; }
+    .faq-list li { margin: 8px 0; padding-left: 2px; }
+    .faq-list li::marker { color: var(--accent); }
+    .note { margin: 10px 0; color: var(--muted); }
+    code {
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: var(--code-bg);
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: .92em;
+    }
+    .table-wrap { overflow-x: auto; margin-top: 8px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { padding: 10px 12px; border: 1px solid var(--border); text-align: left; vertical-align: top; }
+    th { background: var(--accent-soft); font-weight: 600; }
+    .empty { padding: 24px; text-align: center; color: var(--muted); }
+    footer { padding: 0 20px 36px; text-align: center; color: var(--muted); font-size: 12px; }
+    [hidden] { display: none !important; }
+    @media print {
+      .hero { padding: 0 0 16px; background: none; }
+      #search, #count { display: none; }
+      .faq-section { break-inside: avoid; box-shadow: none; }
+      body { background: #fff; color: #000; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">OneGPO 使用手册</p>
+      <h1>常见问题</h1>
+      <p class="subtitle">解析、检索、图谱、权限与任务排障</p>
+      <div class="search-box">
+        <input id="search" type="search" placeholder="搜索问题或关键词…" aria-label="搜索问题或关键词…" />
+        <span id="count"></span>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="faq-section"><h2>知识库与检索</h2><ul class="faq-list"><li class="faq-item">文档一直「解析中」：检查解析引擎配置与后端日志，可先中止再重新解析。</li><li class="faq-item">检索不到内容：确认索引策略与 Embedding 模型、TopK 与阈值合理，并用端到端测试查看召回片段。</li><li class="faq-item">改了分块策略没变化：策略不会自动重建索引，需要重新解析或重新上传文档。</li></ul></section>
+<section class="faq-section"><h2>Wiki 与图谱</h2><ul class="faq-list"><li class="faq-item">看不到 Wiki 视图：确认知识库已在索引策略中开启 Wiki。</li><li class="faq-item">图谱为空：确认文档解析完成且实体 / 关系抽取成功；总图谱有节点上限，必要时放大筛选范围。</li><li class="faq-item">合并错了：合并不可逆，可用合并前的页面导出内容重建页面。</li><li class="faq-item">跨库对齐扫描不出候选：确认总图谱已有实体且不同库区存在同名或近名实体；只读成员只能查看，无法保存或清空。</li></ul></section>
+<section class="faq-section"><h2>账号与权限</h2><ul class="faq-list"><li class="faq-item">加入空间提示「成员已满」：联系管理员调整成员人数上限。</li><li class="faq-item">看不到某个入口：多为角色不足（任务指派 / 外部智能体需管理员，控制台需 Owner，系统分组需系统管理员）。</li><li class="faq-item">找不到组织架构入口：它在头像菜单的空间面板底部，不在设置导航里。</li><li class="faq-item">侧栏没有 Lite 桌面端下载卡片：需先把 OneGPO-windows-amd64.zip 放到 /downloads/，且当前不是 Lite 本地模式。</li></ul></section>
+<section class="faq-section"><h2>智能体与工具</h2><ul class="faq-list"><li class="faq-item">智能体不可用：检查模型是否就绪，以及依赖的 Rerank、MCP、沙箱是否可用。</li><li class="faq-item">沙箱工具报错：确认沙箱后端已启用，且技能已安装到该沙箱镜像。</li><li class="faq-item">MCP 测试失败：检查 URL 或启动命令、鉴权信息、网络可达性与超时 / 重试配置。</li></ul></section>
+<section class="faq-section"><h2>任务指派与公告</h2><ul class="faq-list"><li class="faq-item">指派未按时触发：确认触发器已启用、指派处于 active、时区正确、六段式 cron 书写无误。</li><li class="faq-item">运行被跳过：并发策略（skip_if_active / coalesce_if_active）或每日次数、Token 预算限制。</li><li class="faq-item">看不到执行记录：该 Tab 仅 Owner 可见，管理员只会看到指派列表。</li><li class="faq-item">侧栏没有公告：只有系统管理员发布过公告时才会出现公告板。</li><li class="faq-item">外部智能体报 SSRF：把内网地址加入 SSRF 白名单后重试。</li></ul></section>
+<section class="faq-section"><h2>排障速查表</h2><div class="table-wrap"><table><thead><tr><th>现象</th><th>优先检查</th></tr></thead><tbody><tr><td>文档一直「解析中」</td><td>解析引擎配置、docreader 容器日志；必要时中止后重新解析</td></tr><tr><td>检索不到内容</td><td>索引策略、Embedding 模型、TopK / 阈值；用端到端测试看召回片段</td></tr><tr><td>改了分块没效果</td><td>策略不会自动重建索引，需批量重新解析或重新上传</td></tr><tr><td>看不到 Wiki</td><td>索引策略里是否开启 Wiki，是否已重新解析</td></tr><tr><td>跨库对齐没有候选</td><td>总图谱是否已有实体、不同库区是否存在同名 / 近名实体；只读成员无法保存</td></tr><tr><td>看不到某入口</td><td>角色不足（任务指派 / 外部智能体需管理员，控制台需 Owner，系统分组需系统管理员）</td></tr><tr><td>找不到组织架构</td><td>在头像菜单的空间面板底部，不在设置导航里</td></tr><tr><td>指派不触发</td><td>触发器是否启用、指派是否 active、时区、六段式 cron 是否写对</td></tr><tr><td>运行被跳过</td><td>并发策略、每日次数或 Token 预算</td></tr><tr><td>智能体不可用</td><td>模型是否就绪，Rerank / MCP / 沙箱依赖是否可用</td></tr><tr><td>沙箱工具报错</td><td>沙箱后端是否启用，技能是否已安装到该沙箱镜像</td></tr><tr><td>MCP 测试失败</td><td>URL / 启动命令、鉴权、网络可达性、超时与重试</td></tr><tr><td>外部智能体报 SSRF</td><td>把内网地址加入 SSRF 白名单后重试</td></tr><tr><td>侧栏没有公告 / 下载卡片</td><td>公告需系统管理员发布；下载卡片需 <code>/downloads/</code> 下存在安装包且非 Lite 本地模式</td></tr></tbody></table></div></section>
+    <p class="empty" id="empty" hidden>没有找到相关内容</p>
+  </main>
+  <footer>OneGPO 常见问题</footer>
+  <script>
+    (function () {
+      var input = document.getElementById('search')
+      var count = document.getElementById('count')
+      var empty = document.getElementById('empty')
+      var sections = Array.prototype.slice.call(document.querySelectorAll('.faq-section'))
+
+      function filter() {
+        var query = input.value.trim().toLowerCase()
+        var visible = 0
+        sections.forEach(function (section) {
+          var heading = section.querySelector('h2')
+          var headingMatch = heading && heading.textContent.toLowerCase().indexOf(query) !== -1
+          var items = Array.prototype.slice.call(section.querySelectorAll('.faq-item, tbody tr'))
+          var visibleItems = 0
+          if (!items.length) {
+            if (query && !headingMatch) {
+              section.hidden = true
+              return
+            }
+            section.hidden = false
+            visible += 1
+            return
+          }
+          items.forEach(function (item) {
+            var match = !query || headingMatch || item.textContent.toLowerCase().indexOf(query) !== -1
+            item.hidden = !match
+            if (match) visibleItems += 1
+          })
+          var tables = Array.prototype.slice.call(section.querySelectorAll('table'))
+          tables.forEach(function (table) {
+            table.parentElement.hidden = table.querySelectorAll('tbody tr:not([hidden])').length === 0
+          })
+          section.hidden = visibleItems === 0
+          if (visibleItems > 0) visible += visibleItems
+        })
+        empty.hidden = visible !== 0
+        count.textContent = query ? visible + ' 条结果' : ''
+      }
+
+      input.addEventListener('input', filter)
+    })()
+  </script>
+</body>
+</html>

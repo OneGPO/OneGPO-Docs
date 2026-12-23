@@ -38,7 +38,3 @@
 4. Auto refresh can be turned on or off (remembered); "Check now" runs the health monitor and the last check time shows in the header.
 5. The Tasks entry merged into Task assignment: `/platform/control/tasks` redirects to Task assignment → execution history.
 6. Chat history is a read-only view of every conversation in the workspace; Activity records changes across knowledge bases, documents, data sources, members and agent runs.
-
----
-
-> This page is generated from the in-app user guide (`fe-master/src/views/help/helpContent.ts`) and stays in sync with the help centre inside the product.

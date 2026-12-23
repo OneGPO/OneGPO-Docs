@@ -8,7 +8,7 @@
 
 - Open Task assignment in the navigation (workspace admin and above). The page has two tabs: Assignments and Execution history.
 - Assignments: create and manage assignments that run immediately or on a schedule. Execution history is owner-only because it reads workspace-wide task data.
-- Appending ?tab=history opens the history tab directly; the history only lists runs sourced from scheduled tasks.
+- Appending ?tab=history opens the history tab directly; the history lists runs sourced from scheduled tasks by default (the dashboard “today’s tasks” deep link shows every source for today).
 
 ## Create an assignment
 
@@ -53,7 +53,7 @@
 2. Call it:
 
 ```bash
-curl -X POST "http://localhost:28080/api/v1/routine-hooks/<secret_token>" \
+curl -X POST "http://onegpo.lenovo.com:32001/api/v1/routine-hooks/<secret_token>" \
   -H "Content-Type: application/json" \
   -d '{"variables":{"date":"2026-12-18"}}'
 ```
@@ -66,7 +66,3 @@ curl -X POST "http://localhost:28080/api/v1/routine-hooks/<secret_token>" \
 1. Task assignment → Execution history tab (owner only), or open `/platform/tasks?tab=history` directly.
 2. Filter by keyword, initiator, agent, status and time range; click a row to open that session and review the run.
 3. Failed runs show the failure reason; fix the configuration (model, MCP, sandbox, …) and run again.
-
----
-
-> This page is generated from the in-app user guide (`fe-master/src/views/help/helpContent.ts`) and stays in sync with the help centre inside the product.

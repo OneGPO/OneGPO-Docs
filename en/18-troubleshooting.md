@@ -54,7 +54,3 @@
 | MCP tests fail | URL / command, credentials, network reachability, timeout and retries |
 | An external agent reports SSRF | Add the internal address to the SSRF allowlist and retry |
 | No announcement / download card in the sidebar | Announcements need a system administrator to publish; the card needs a package under `/downloads/` and non-Lite mode |
-
----
-
-> This page is generated from the in-app user guide (`fe-master/src/views/help/helpContent.ts`) and stays in sync with the help centre inside the product.

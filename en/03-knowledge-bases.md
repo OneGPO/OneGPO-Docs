@@ -92,7 +92,3 @@
 
 - The FAQ view supports adding and editing questions with several answers, filtering, exporting, tag grouping and importing result tracking.
 - Batch tagging never creates new tags and never overwrites tags added by hand.
-
----
-
-> This page is generated from the in-app user guide (`fe-master/src/views/help/helpContent.ts`) and stays in sync with the help centre inside the product.

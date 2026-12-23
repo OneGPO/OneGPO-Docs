@@ -67,7 +67,3 @@
 | Quick answer | Knowledge base Q&amp;A, FAQ | Single-turn RAG, fast and cheap |
 | Agent (reasoning) | Multi-step reasoning, tools, scripts | ReAct loop that shows plans and sub-agent trajectories |
 | External agent | You already run an agent service | Requests are forwarded to a registered external agent (OpenAI-compatible or custom HTTP) |
-
----
-
-> This page is generated from the in-app user guide (`fe-master/src/views/help/helpContent.ts`) and stays in sync with the help centre inside the product.

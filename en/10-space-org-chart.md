@@ -53,7 +53,3 @@
    - **Department space**: can be attached to a parent department, building a multi-level hierarchy;
    - **Project space**: a project collaboration space run by a project manager.
 3. The space switcher shows a type icon and label for every space (standard / department / project / personal).
-
----
-
-> This page is generated from the in-app user guide (`fe-master/src/views/help/helpContent.ts`) and stays in sync with the help centre inside the product.

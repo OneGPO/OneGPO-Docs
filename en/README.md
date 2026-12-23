@@ -1,23 +1,16 @@
 # OneGPO User Manual (online)
 
-> A feature-by-feature manual: every module starts with the same bullet points as the in-app
-> help centre, then adds detailed step-by-step instructions and recorded demos — handy for
-> onboarding, internal training and handovers.
+> A feature-by-feature manual with key points, detailed step-by-step instructions and recorded
+> demos — handy for onboarding, internal training and handovers.
 
 ## Two ways to read this
 
 - **In-app help**: sign in and click "User guide" at the bottom of the left navigation. Search by keyword and jump straight to the matching page.
 - **Online manual (this site)**: more detail, with screenshots and demo videos, in module order.
 
-## Common endpoints
+## Access
 
-| System | URL (local docker-compose deployment; use your own `.env` elsewhere) |
-| --- | --- |
-| OneGPO web console (frontend) | http://localhost:32001 |
-| OneGPO backend API | http://localhost:28080 |
-| Langfuse (observability) | http://localhost:3000 |
-| DataHub (metadata catalogue, optional database-library source) | http://localhost:9002 |
-| Neo4j Browser / Qdrant console | http://localhost:7474 / http://localhost:6333/dashboard |
+OneGPO is deployed at http://onegpo.lenovo.com:32001 — both the web console and the `/api` endpoints are served from this address.
 
 ## Suggested reading order
 
@@ -27,11 +20,6 @@
 4. [Wiki and graph](04-wiki-and-graph.md) / [Code, database and internet libraries](08-libraries.md).
 5. Collaboration and governance: [Shared spaces](09-shared-spaces.md), [Space org chart](10-space-org-chart.md), [Roles and permissions](16-roles-and-permissions.md), [Control console](12-control-console.md).
 6. Operations: [Settings](13-settings.md), [Integrations](14-integrations.md), [Deployments and Lite](17-deployments-and-lite.md), [Troubleshooting](18-troubleshooting.md).
-
-## Version
-
-- Manual version: 2026-12-18 (in sync with the OneGPO v0.8.0 in-app help centre)
-- Generated from `fe-master/src/views/help/helpContent.ts` via `npx tsx ../../OneGPO-Docs/tools/build-docs.mts` (see the [maintenance guide](maintenance.md))
 
 ## Contents
 
@@ -54,4 +42,3 @@
 - [Deployments and observability](17-deployments-and-lite.md) — Lite versus standard and runtime monitoring
 - [Troubleshooting](18-troubleshooting.md) — Parsing, retrieval, graph, permission and task issues
 - [Demo videos](demo-videos.md) — All demo videos and the workflow they show
-- [Maintenance guide](maintenance.md) — Regenerate the site, add images and videos

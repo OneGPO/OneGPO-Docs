@@ -14,6 +14,7 @@ the Chinese pages at the root and the English pages under `en/`.
 | `演示视频.md`, `en/demo-videos.md` | Demo video catalogue (generated) |
 | `media/` | Images and videos copied from `fe-master/public/help/` |
 | `tools/build-docs.mts` | Generator: reads the in-app manual and writes the Markdown pages |
+| `tools/build-faq.mjs` | Generator: builds the standalone FAQ pages `faq.html` / `en/faq.html` |
 | `tools/extras.mts`, `tools/extras-en.mts` | Hand-written copy: home intro, per-module "Detailed steps / Demo", demo catalogue |
 | `tools/serve.mjs` | Local preview server (supports video range requests) |
 | `vendor/` | Vendored Docsify runtime and plugins (no CDN needed) |
@@ -55,11 +56,23 @@ npx tsx ../../OneGPO-Docs/tools/build-docs.mts
    (`media/...` on Chinese pages, `../media/...` on English pages) — remember to add a `DEMO_CATALOG` row too.
 4. Regenerate: media is synced into `media/` automatically.
 
+## Standalone FAQ page
+
+When you only need the FAQ, skip the full site server and build a single HTML file:
+
+```bash
+node tools/build-faq.mjs
+```
+
+- Builds `faq.html` from `18-常见问题.md` and `en/faq.html` from `en/18-troubleshooting.md`.
+- CSS and search script are inlined, so the file opens straight in a browser and can be uploaded to any static host.
+- Re-run the script after editing the FAQ Markdown.
+
 ## Local preview
 
 ```bash
 cd OneGPO-Docs
-node tools/serve.mjs 4180        # open http://localhost:4180/ (English: http://localhost:4180/en/)
+node tools/serve.mjs 4180        # open http://127.0.0.1:4180/ (English: http://127.0.0.1:4180/en/)
 ```
 
 Docsify needs an HTTP server; opening `index.html` straight from disk shows nothing.

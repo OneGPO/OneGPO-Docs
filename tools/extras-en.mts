@@ -6,24 +6,17 @@
 export const HOME_INTRO_EN = `
 # OneGPO User Manual (online)
 
-> A feature-by-feature manual: every module starts with the same bullet points as the in-app
-> help centre, then adds detailed step-by-step instructions and recorded demos — handy for
-> onboarding, internal training and handovers.
+> A feature-by-feature manual with key points, detailed step-by-step instructions and recorded
+> demos — handy for onboarding, internal training and handovers.
 
 ## Two ways to read this
 
 - **In-app help**: sign in and click "User guide" at the bottom of the left navigation. Search by keyword and jump straight to the matching page.
 - **Online manual (this site)**: more detail, with screenshots and demo videos, in module order.
 
-## Common endpoints
+## Access
 
-| System | URL (local docker-compose deployment; use your own \`.env\` elsewhere) |
-| --- | --- |
-| OneGPO web console (frontend) | http://localhost:32001 |
-| OneGPO backend API | http://localhost:28080 |
-| Langfuse (observability) | http://localhost:3000 |
-| DataHub (metadata catalogue, optional database-library source) | http://localhost:9002 |
-| Neo4j Browser / Qdrant console | http://localhost:7474 / http://localhost:6333/dashboard |
+OneGPO is deployed at http://onegpo.lenovo.com:32001 — both the web console and the \`/api\` endpoints are served from this address.
 
 ## Suggested reading order
 
@@ -33,18 +26,13 @@ export const HOME_INTRO_EN = `
 4. [Wiki and graph](04-wiki-and-graph.md) / [Code, database and internet libraries](08-libraries.md).
 5. Collaboration and governance: [Shared spaces](09-shared-spaces.md), [Space org chart](10-space-org-chart.md), [Roles and permissions](16-roles-and-permissions.md), [Control console](12-control-console.md).
 6. Operations: [Settings](13-settings.md), [Integrations](14-integrations.md), [Deployments and Lite](17-deployments-and-lite.md), [Troubleshooting](18-troubleshooting.md).
-
-## Version
-
-- Manual version: 2026-12-18 (in sync with the OneGPO v0.8.0 in-app help centre)
-- Generated from \`fe-master/src/views/help/helpContent.ts\` via \`npx tsx ../../OneGPO-Docs/tools/build-docs.mts\` (see the [maintenance guide](maintenance.md))
 `
 
 export const EXTRAS_EN: Record<string, string> = {
   'getting-started': `
 ## Detailed steps: first launch
 
-1. Open the frontend URL in a browser (http://localhost:32001 for the local deployment). Accounts are provisioned by an administrator, or invited users register through \`/register\`.
+1. Open http://onegpo.lenovo.com:32001 in a browser. Accounts are provisioned by an administrator, or invited users register through \`/register\`.
 2. You land on the chat page. The left navigation lists Task assignment, New chat, Knowledge bases, Agents, Shared spaces, Marketplace and Control console (filtered by role); the user guide and the account menu sit at the bottom.
 3. The **space panel** at the top of the account menu switches workspaces, opens the org chart or creates a new space. A space is what owns knowledge bases and agents.
 4. The button at the top of the sidebar collapses it; hover the collapsed edge and drag right to expand again.
@@ -207,7 +195,7 @@ export const EXTRAS_EN: Record<string, string> = {
 2. Call it:
 
 \`\`\`bash
-curl -X POST "http://localhost:28080/api/v1/routine-hooks/<secret_token>" \\
+curl -X POST "http://onegpo.lenovo.com:32001/api/v1/routine-hooks/<secret_token>" \\
   -H "Content-Type: application/json" \\
   -d '{"variables":{"date":"2026-12-18"}}'
 \`\`\`
@@ -374,7 +362,7 @@ curl -X POST "http://localhost:28080/api/v1/routine-hooks/<secret_token>" \\
 3. Call the chat endpoint (streaming in this example):
 
 \`\`\`bash
-curl --location "http://localhost:28080/api/v1/agent-chat/<session_id>" \\
+curl --location "http://onegpo.lenovo.com:32001/api/v1/agent-chat/<session_id>" \\
   --header "X-API-Key: sk-xxxxx" \\
   --header "Content-Type: application/json" \\
   --data '{
@@ -462,7 +450,7 @@ curl --location "http://localhost:28080/api/v1/agent-chat/<session_id>" \\
 ## Detailed steps: investigate runtime problems
 
 1. Settings → Runtime queues shows per-stage worker pools, concurrency governance and failed tasks, and lets you retry.
-2. Langfuse (http://localhost:3000 by default) traces agent runs, token usage and pipelines with traceparent propagation.
+2. Langfuse (ask an administrator to enable it and provide the URL) traces agent runs, token usage and pipelines with traceparent propagation.
 3. Settings → Version info shows the release, components and runtime environment, and checks for updates.
 `,
 

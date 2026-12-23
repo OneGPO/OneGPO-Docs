@@ -59,19 +59,15 @@ type LocaleConfig = {
     entry: string
     colon: string
     entrySettings: string
-    footer: string
     demoTitle: string
     demoSummary: string
     demoPageLink: string
     demoHeading: string
     homeHeading: string
     homeDemo: string
-    homeMaintenance: string
     homeDemoDesc: string
-    homeMaintenanceDesc: string
     sidebarHome: string
     sidebarDemo: string
-    sidebarMaintenance: string
     selfLink: string
     otherLangLabel: string
     otherLangHref: string
@@ -128,12 +124,10 @@ const PAGES_EN: Record<string, string> = {
 const DICT = {
   zh: {
     demoPage: '演示视频汇总.md',
-    maintenancePage: '维护说明.md',
     selfPage: 'README.md',
   },
   en: {
     demoPage: 'demo-videos.md',
-    maintenancePage: 'maintenance.md',
     selfPage: 'README.md',
   },
 }
@@ -185,7 +179,6 @@ const renderPage = (mod: HelpModule, cfg: LocaleConfig): string => {
     lines.push('---', '', extra.trim(), '')
   }
 
-  lines.push('---', '', cfg.labels.footer, '')
   return lines.join('\n')
 }
 
@@ -210,15 +203,12 @@ const renderHome = (cfg: LocaleConfig): string => {
     lines.push(`- [${mod.title}](${cfg.pages[mod.id]}) — ${mod.summary}`)
   }
   lines.push(`- [${cfg.labels.homeDemo}](${demoFile(cfg)}) — ${cfg.labels.homeDemoDesc}`)
-  lines.push(`- [${cfg.labels.homeMaintenance}](${maintenanceFile(cfg)}) — ${cfg.labels.homeMaintenanceDesc}`)
   lines.push('')
   return lines.join('\n')
 }
 
 const demoFile = (cfg: LocaleConfig) =>
   cfg.dir === 'en' ? DICT.en.demoPage : DICT.zh.demoPage
-const maintenanceFile = (cfg: LocaleConfig) =>
-  cfg.dir === 'en' ? DICT.en.maintenancePage : DICT.zh.maintenancePage
 
 const renderSidebar = (cfg: LocaleConfig): string => {
   const lines: string[] = [`- [${cfg.labels.sidebarHome}](${cfg.labels.selfLink})`]
@@ -226,7 +216,6 @@ const renderSidebar = (cfg: LocaleConfig): string => {
     lines.push(`- [${mod.title}](${cfg.pages[mod.id]})`)
   }
   lines.push(`- [${cfg.labels.sidebarDemo}](${demoFile(cfg)})`)
-  lines.push(`- [${cfg.labels.sidebarMaintenance}](${maintenanceFile(cfg)})`)
   return lines.join('\n') + '\n'
 }
 
@@ -242,19 +231,15 @@ const CFG_ZH: LocaleConfig = {
     entry: '应用内入口',
     colon: '：',
     entrySettings: '系统设置',
-    footer: '> 本页正文由应用内「使用手册」同步生成（`fe-master/src/views/help/helpContent.ts`），与产品内帮助中心保持一致。',
     demoTitle: '演示视频汇总',
     demoSummary: '> 本页汇总全部 Demo 视频，按功能模块分组。',
     demoPageLink: '对应章节',
     demoHeading: '演示视频汇总',
     homeHeading: '文档目录',
     homeDemo: '演示视频汇总',
-    homeMaintenance: '文档维护说明',
     homeDemoDesc: '全部 Demo 视频与对应操作场景',
-    homeMaintenanceDesc: '如何重新生成、如何补充图片与视频',
     sidebarHome: '首页',
     sidebarDemo: '演示视频汇总',
-    sidebarMaintenance: '文档维护说明',
     selfLink: 'README.md',
     otherLangLabel: 'English',
     otherLangHref: 'en/',
@@ -273,19 +258,15 @@ const CFG_EN: LocaleConfig = {
     entry: 'In the app',
     colon: ': ',
     entrySettings: 'Settings',
-    footer: '> This page is generated from the in-app user guide (`fe-master/src/views/help/helpContent.ts`) and stays in sync with the help centre inside the product.',
     demoTitle: 'Demo videos',
     demoSummary: '> Every demo video in this manual, grouped by feature.',
     demoPageLink: 'Chapter',
     demoHeading: 'Demo videos',
     homeHeading: 'Contents',
     homeDemo: 'Demo videos',
-    homeMaintenance: 'Maintenance guide',
     homeDemoDesc: 'All demo videos and the workflow they show',
-    homeMaintenanceDesc: 'Regenerate the site, add images and videos',
     sidebarHome: 'Home',
     sidebarDemo: 'Demo videos',
-    sidebarMaintenance: 'Maintenance guide',
     selfLink: 'README.md',
     otherLangLabel: '中文',
     otherLangHref: '../',

@@ -74,7 +74,3 @@
 
 - Precedence: **value saved on this page (overridden badge) > environment variable > built-in default**.
 - Bulk apply and per-item Reset are available; resetting hands the item back to the environment variable.
-
----
-
-> This page is generated from the in-app user guide (`fe-master/src/views/help/helpContent.ts`) and stays in sync with the help centre inside the product.

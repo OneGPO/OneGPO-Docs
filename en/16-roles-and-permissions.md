@@ -45,7 +45,3 @@
 | System settings, version info (platform system administrator) | — | — | — | — |
 
 > The table is a rule of thumb; the backend is always the final authority. Platform system administrators can work across workspaces.
-
----
-
-> This page is generated from the in-app user guide (`fe-master/src/views/help/helpContent.ts`) and stays in sync with the help centre inside the product.

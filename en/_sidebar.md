@@ -18,4 +18,3 @@
 - [Deployments and observability](17-deployments-and-lite.md)
 - [Troubleshooting](18-troubleshooting.md)
 - [Demo videos](demo-videos.md)
-- [Maintenance guide](maintenance.md)

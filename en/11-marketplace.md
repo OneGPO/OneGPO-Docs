@@ -30,7 +30,3 @@
 3. Subscribing: administrators and above submit a request; the owner of the publisher workspace approves it, and can revoke it later.
 4. After approval: knowledge bases are read live, agents read-only, MCP services are copied without credentials, skills are registered but still need installing into a sandbox.
 5. Subscription requests also show up in the control console approval inbox.
-
----
-
-> This page is generated from the in-app user guide (`fe-master/src/views/help/helpContent.ts`) and stays in sync with the help centre inside the product.

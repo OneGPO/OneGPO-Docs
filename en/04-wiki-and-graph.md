@@ -88,7 +88,3 @@
 4. Actions can call an MCP tool or a skill sandbox command: `execution=model` lets the agent call it, `execution=server` runs it on the server and injects the result.
 5. While an action is incomplete (empty MCP service_id / tool_name, or skill_name / command) the page is saved as a draft and never runs.
 6. Triggers: keywords, regular expressions or an explicit `@sop:<id-or-slug>`; free-form body text never triggers.
-
----
-
-> This page is generated from the in-app user guide (`fe-master/src/views/help/helpContent.ts`) and stays in sync with the help centre inside the product.

@@ -29,9 +29,5 @@
 ## 详细操作：排查运行问题
 
 1. 「系统设置 → 任务队列」查看各阶段 Worker 池、并发治理与失败任务，可在此重试。
-2. Langfuse（默认 http://localhost:3000）查看 Agent 运行、Token 用量与流水线追踪，支持 traceparent 跨服务关联。
+2. Langfuse（需管理员启用并提供访问地址）查看 Agent 运行、Token 用量与流水线追踪，支持 traceparent 跨服务关联。
 3. 「系统设置 → 版本信息」查看版本、组件与运行环境，并可检查更新。
-
----
-
-> 本页正文由应用内「使用手册」同步生成（`fe-master/src/views/help/helpContent.ts`），与产品内帮助中心保持一致。

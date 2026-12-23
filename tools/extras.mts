@@ -6,23 +6,17 @@
 export const HOME_INTRO = `
 # OneGPO 使用手册（在线版）
 
-> 按功能模块整理的产品使用手册：每个模块先列出与应用内「帮助中心」完全一致的要点，
-> 再补充详细的分步操作与录屏 Demo，适合新人上手、内部培训与交接。
+> 按功能模块整理的产品使用手册：包含各模块核心要点、详细分步操作与录屏 Demo，
+> 适合新人上手、内部培训与交接。
 
 ## 两种读法
 
 - **应用内帮助**：登录后点左侧导航栏底部的「使用手册」，弹窗里可按关键词搜索并一键跳转到对应页面。
 - **在线文档（本站）**：内容更细，带截图与视频 Demo，可按模块顺序阅读。
 
-## 常用入口
+## 访问入口
 
-| 系统 | 地址（本机 docker-compose 部署，其他环境以你们的 \`.env\` 为准） |
-| --- | --- |
-| OneGPO Web 控制台（前端） | http://localhost:32001 |
-| OneGPO 后端 API | http://localhost:28080 |
-| Langfuse（可观测性） | http://localhost:3000 |
-| DataHub（元数据目录，数据库库可选数据源） | http://localhost:9002 |
-| Neo4j Browser / Qdrant 控制台 | http://localhost:7474 / http://localhost:6333/dashboard |
+OneGPO 部署在 http://onegpo.lenovo.com:32001，Web 控制台与 \`/api\` 接口均通过该地址访问。
 
 ## 建议的阅读顺序
 
@@ -32,18 +26,13 @@ export const HOME_INTRO = `
 4. [Wiki 与知识图谱](04-Wiki与知识图谱.md) / [代码库 · 数据库 · Internet 库](08-代码库-数据库-Internet库.md)。
 5. 协同与治理：[共享空间](09-共享空间.md)、[空间组织架构](10-空间组织架构.md)、[角色与权限](16-角色与权限.md)、[控制台](12-控制台.md)。
 6. 运维：[系统设置](13-系统设置.md)、[集成与发布](14-集成与发布.md)、[部署形态与 Lite 桌面端](17-部署形态与Lite桌面端.md)、[常见问题](18-常见问题.md)。
-
-## 版本
-
-- 文档版本：2026-12-18（与 OneGPO v0.8.0 的前端帮助中心同步）
-- 生成方式：\`fe-master/src/views/help/helpContent.ts\` → \`npx tsx ../../OneGPO-Docs/tools/build-docs.mts\`（详见[文档维护说明](维护说明.md)）
 `
 
 export const EXTRAS: Record<string, string> = {
   'getting-started': `
 ## 详细操作：第一次打开
 
-1. 浏览器访问前端地址（本机部署为 http://localhost:32001）。首次使用由管理员分配账号，或用邀请链接通过 \`/register\` 注册。
+1. 浏览器访问 http://onegpo.lenovo.com:32001。首次使用由管理员分配账号，或用邀请链接通过 \`/register\` 注册。
 2. 登录后默认进入对话页。左侧导航依次是：任务指派、新对话、知识库、智能体、共享空间、订阅市场、控制台（按角色显示）；底部是「使用手册」与头像菜单。
 3. 头像菜单顶部的**空间面板**可以切换工作空间、打开「组织架构」或「创建新空间」。空间是知识库与智能体的归属单位。
 4. 导航栏顶部的按钮可折叠侧栏；折叠后鼠标悬浮边缘向右拖出即可展开。
@@ -206,7 +195,7 @@ export const EXTRAS: Record<string, string> = {
 2. 调用方式：
 
 \`\`\`bash
-curl -X POST "http://localhost:28080/api/v1/routine-hooks/<secret_token>" \\
+curl -X POST "http://onegpo.lenovo.com:32001/api/v1/routine-hooks/<secret_token>" \\
   -H "Content-Type: application/json" \\
   -d '{"variables":{"date":"2026-12-18"}}'
 \`\`\`
@@ -373,7 +362,7 @@ curl -X POST "http://localhost:28080/api/v1/routine-hooks/<secret_token>" \\
 3. 调用问答接口（示例为流式返回）：
 
 \`\`\`bash
-curl --location "http://localhost:28080/api/v1/agent-chat/<session_id>" \\
+curl --location "http://onegpo.lenovo.com:32001/api/v1/agent-chat/<session_id>" \\
   --header "X-API-Key: sk-xxxxx" \\
   --header "Content-Type: application/json" \\
   --data '{
@@ -461,7 +450,7 @@ curl --location "http://localhost:28080/api/v1/agent-chat/<session_id>" \\
 ## 详细操作：排查运行问题
 
 1. 「系统设置 → 任务队列」查看各阶段 Worker 池、并发治理与失败任务，可在此重试。
-2. Langfuse（默认 http://localhost:3000）查看 Agent 运行、Token 用量与流水线追踪，支持 traceparent 跨服务关联。
+2. Langfuse（需管理员启用并提供访问地址）查看 Agent 运行、Token 用量与流水线追踪，支持 traceparent 跨服务关联。
 3. 「系统设置 → 版本信息」查看版本、组件与运行环境，并可检查更新。
 `,
 

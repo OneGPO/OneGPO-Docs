@@ -56,5 +56,5 @@ createServer((req, res) => {
   res.writeHead(200, { 'Content-Type': type, 'Content-Length': stat.size, 'Accept-Ranges': 'bytes' })
   createReadStream(filePath).pipe(res)
 }).listen(PORT, () => {
-  console.log(`OneGPO 文档预览：http://localhost:${PORT}/`)
+  console.log(`OneGPO 文档预览：http://127.0.0.1:${PORT}/`)
 })

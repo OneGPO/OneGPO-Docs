@@ -88,7 +88,3 @@
 4. 动作支持 MCP 工具与 Skill 沙箱命令：`execution=model` 由智能体调用，`execution=server` 由服务端直接执行。
 5. 动作没填齐（MCP 的 service_id / tool_name 或脚本的 skill_name / command 为空）时页面只按草稿保存，不会生效。
 6. 触发方式：关键词、正则、显式 `@sop:<id或slug>`；自由正文不会触发。
-
----
-
-> 本页正文由应用内「使用手册」同步生成（`fe-master/src/views/help/helpContent.ts`），与产品内帮助中心保持一致。
