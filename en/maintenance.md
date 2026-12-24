@@ -91,3 +91,31 @@ git push
 - Chinese site: https://onegpo.github.io/OneGPO-Docs/
 - English site: https://onegpo.github.io/OneGPO-Docs/en/
 - Pages usually refreshes about a minute after the push; `.nojekyll` keeps `_sidebar.md` / `_navbar.md` in place.
+
+## Intranet deployment (node112: http://onegpo.lenovo.com:32001/docs/)
+
+Only port 32001 is open on the intranet, so the docs site is mounted under the OneGPO frontend nginx at `/docs/` (same origin as the AI widget, plain HTTP, so no mixed-content blocking):
+
+| Location (node112) | Purpose |
+| --- | --- |
+| `/home/platforms/code/docs/site/` | Site files (this repository without `.git`, including `media/` videos) |
+| `/home/platforms/code/docs/default.conf.template` | Copy of the image's nginx template with `/docs/`, `/docs/media/` and `/docs/vendor/` locations appended |
+| `/home/platforms/code/docker-compose.yml` | Two read-only mounts added to the frontend service: `./docs/site:/usr/share/nginx/html/docs:ro` and `./docs/default.conf.template:/etc/nginx/templates/default.conf.template:ro` |
+
+To refresh the site, re-pack this repository, copy it to node112 and replace `docs/site/` — static files take effect immediately, no container restart needed:
+
+```bash
+# local / WSL
+cd /mnt/d/Workspaces/Vibe_Coding/Knowledge_System
+tar --exclude=.git -czf /tmp/onegpo-docs.tgz OneGPO-Docs
+scp /tmp/onegpo-docs.tgz root@10.109.249.112:/tmp/
+# node112
+cd /home/platforms/code/docs && rm -rf site && mkdir site \
+  && tar -xzf /tmp/onegpo-docs.tgz -C site --strip-components=1
+```
+
+Notes:
+
+- Always pass `-p weknora-080` to `docker compose` (the running containers belong to that project; without it compose creates a `code_*` network and fails on the container-name conflict). Validate with `docker compose -p weknora-080 config -q`, then `docker compose -p weknora-080 up -d --no-deps frontend`.
+- The widget allowlist lives in node112 `embed_channels.allowed_origins` (channel `2623d1a8-907b-4425-8895-f98cab2604aa`) and must include `http://onegpo.lenovo.com:32001` (the embed page origin), `http://onegpo.lenovo.com:32002` (spare port) and `http://localhost:4180` (local preview) — otherwise the panel shows `origin not allowed`.
+- The widget is only loaded on HTTP sites (`index.html` skips it when `location.protocol === 'https:'`), so GitHub Pages (HTTPS) never tries the `http://` script and reports no mixed-content error.
