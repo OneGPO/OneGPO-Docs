@@ -92,9 +92,9 @@ git push
 - English site: https://onegpo.github.io/OneGPO-Docs/en/
 - Pages usually refreshes about a minute after the push; `.nojekyll` keeps `_sidebar.md` / `_navbar.md` in place.
 
-## Intranet deployment (node112: http://onegpo.lenovo.com:32001/docs/)
+## Intranet deployment (node112 / node111: `/docs/`)
 
-Only port 32001 is open on the intranet, so the docs site is mounted under the OneGPO frontend nginx at `/docs/` (same origin as the AI widget, plain HTTP, so no mixed-content blocking):
+Only port 32001 is open on the intranet, so the docs site is mounted under the OneGPO frontend nginx at `/docs/` (same origin as the AI widget, plain HTTP, so no mixed-content blocking). The same setup runs on node112 (`http://onegpo.lenovo.com:32001/docs/`) and node111 (`http://onegpo-sub.lenovo.com:32001/docs/`):
 
 | Location (node112) | Purpose |
 | --- | --- |
