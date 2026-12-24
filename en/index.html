@@ -34,35 +34,20 @@
     <script src="../vendor/docsify/plugins/search.min.js"></script>
     <script src="../vendor/docsify/plugins/zoom-image.min.js"></script>
     <script src="../vendor/docsify/plugins/docsify-copy-code.min.js"></script>
-    <!-- OneGPO Platform Assistant chat window (iframe embed from the "Publish & Integrations → Web Embed"
-         channel 89a79249-817c-47e4-86f4-1fdd979b0af0). Loaded only on the HTTP intranet site:
-         GitHub Pages is HTTPS and a plain http:// iframe would be blocked as mixed content. -->
+    <!-- OneGPO Platform Assistant floating widget (Web Embed channel 7c6fdfe9-5d6e-485e-9f56-1ede7fd901e9).
+         Loaded only on the HTTP intranet site: GitHub Pages is HTTPS and a plain http:// script would be
+         blocked as mixed content. -->
     <script>
       ;(function () {
         if (location.protocol === 'https:') return
-        var CHAT_SRC = 'http://onegpo-sub.lenovo.com:32001/embed/89a79249-817c-47e4-86f4-1fdd979b0af0#token=em_Lj0xAEsGzg8hJdKWCMCI4nltoAM2-tHjt94VdPnCnro'
-        var frame = document.createElement('iframe')
-        frame.setAttribute('style', 'position:fixed;right:24px;bottom:88px;z-index:2147482999;width:400px;height:600px;max-width:calc(100vw - 32px);max-height:calc(100vh - 112px);border:none;border-radius:12px;background:#fff;box-shadow:0 8px 32px rgba(0,0,0,.25);display:none')
-        frame.setAttribute('allow', 'clipboard-write')
-        frame.setAttribute('title', 'OneGPO Platform Assistant')
-        var launcher = document.createElement('button')
-        launcher.type = 'button'
-        launcher.setAttribute('aria-label', 'AI assistant')
-        launcher.textContent = '💬'
-        launcher.style.cssText = 'position:fixed;right:24px;bottom:24px;z-index:2147483000;width:56px;height:56px;border-radius:50%;border:none;cursor:pointer;font-size:24px;color:#fff;background:#951114;box-shadow:0 4px 16px rgba(0,0,0,.18)'
-        launcher.addEventListener('click', function () {
-          var open = frame.style.display !== 'none'
-          if (open) {
-            frame.style.display = 'none'
-            launcher.textContent = '💬'
-            return
-          }
-          if (!frame.getAttribute('src')) frame.setAttribute('src', CHAT_SRC)
-          frame.style.display = 'block'
-          launcher.textContent = '✕'
-        })
-        document.body.appendChild(frame)
-        document.body.appendChild(launcher)
+        var s = document.createElement('script')
+        s.src = 'http://onegpo-sub.lenovo.com:32001/weknora-widget.js'
+        s.dataset.channel = '7c6fdfe9-5d6e-485e-9f56-1ede7fd901e9'
+        s.dataset.token = 'em_6jNOdSCgSisPLMdmxZob22Eyqvhq2V56mI0D-n6phEw'
+        s.dataset.position = 'bottom-right'
+        s.dataset.primaryColor = '#951114'
+        s.dataset.title = 'OneGPO 平台助手'
+        document.body.appendChild(s)
       })()
     </script>
   </body>
