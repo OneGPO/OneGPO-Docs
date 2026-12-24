@@ -6,63 +6,9 @@ import { fileURLToPath } from 'node:url'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 
-// 页面右下角的 OneGPO 平台助手悬浮挂件（「发布集成 → 网页嵌入」渠道 7c6fdfe9-5d6e-485e-9f56-1ede7fd901e9）。
-// 只在内网 HTTP 站点加载：GitHub Pages 走 HTTPS，引 http:// 脚本会被浏览器按混合内容拦截。
-// 挂件默认是 400×600 的浮窗，这里加载后把它改成右侧全高停靠（480px 宽），打开时按钮左移让位。
-const WIDGET_EMBED = `  <!-- OneGPO 平台助手悬浮挂件（「发布集成 → 网页嵌入」渠道 7c6fdfe9-5d6e-485e-9f56-1ede7fd901e9） -->
-  <script>
-    ;(function () {
-      if (location.protocol === 'https:') return
-      var TITLE = 'OneGPO 平台助手'
-      var DOCK_WIDTH = 480
-      var watcher = null
-      function dock() {
-        var frames = document.querySelectorAll('iframe')
-        var frame = null
-        for (var i = 0; i < frames.length; i++) {
-          if (frames[i].getAttribute('title') === TITLE) { frame = frames[i]; break }
-        }
-        if (!frame || !frame.parentNode || frame.parentNode === document.body) return
-        var panel = frame.parentNode
-        if (panel.dataset.onegpoDocked === '1') return
-        panel.dataset.onegpoDocked = '1'
-        panel.style.top = '0'
-        panel.style.right = '0'
-        panel.style.bottom = '0'
-        panel.style.left = 'auto'
-        panel.style.width = 'min(' + DOCK_WIDTH + 'px, 100vw)'
-        panel.style.maxWidth = '100vw'
-        panel.style.height = '100vh'
-        panel.style.maxHeight = '100vh'
-        panel.style.borderRadius = '0'
-        panel.style.boxShadow = '-8px 0 24px rgba(0,0,0,.18)'
-        if (watcher) { watcher.disconnect(); watcher = null }
-        var launcher = panel.previousElementSibling
-        if (launcher && launcher.tagName === 'BUTTON') {
-          launcher.style.transition = 'right .2s ease'
-          new MutationObserver(function () {
-            launcher.style.right = launcher.textContent === '💬'
-              ? '24px'
-              : 'calc(min(' + DOCK_WIDTH + 'px, 100vw) + 16px)'
-          }).observe(launcher, { childList: true, characterData: true, subtree: true })
-        }
-      }
-      var s = document.createElement('script')
-      s.src = 'http://onegpo-sub.lenovo.com:32001/weknora-widget.js'
-      s.dataset.channel = '7c6fdfe9-5d6e-485e-9f56-1ede7fd901e9'
-      s.dataset.token = 'em_6jNOdSCgSisPLMdmxZob22Eyqvhq2V56mI0D-n6phEw'
-      s.dataset.position = 'bottom-right'
-      s.dataset.primaryColor = '#951114'
-      s.dataset.title = TITLE
-      s.dataset.width = String(DOCK_WIDTH)
-      s.addEventListener('load', function () {
-        dock()
-        watcher = new MutationObserver(dock)
-        watcher.observe(document.body, { childList: true })
-      })
-      document.body.appendChild(s)
-    })()
-  </script>`
+// 页面右下角的 OneGPO 平台助手悬浮挂件（右侧全高停靠、宽度可拖动）由站点根目录的 chat-widget.js 提供：
+// 只在 HTTP 站点加载挂件，GitHub Pages 走 HTTPS 时脚本会直接跳过。
+const widgetScriptTag = (output) => `<script src="${output.startsWith('en/') ? '../chat-widget.js' : 'chat-widget.js'}"></script>`
 
 const escapeHtml = (text) =>
   text
@@ -360,7 +306,7 @@ const renderHtml = ({ title, subtitle, sections }, cfg) => {
       input.addEventListener('input', filter)
     })()
   </script>
-${WIDGET_EMBED}
+${widgetScriptTag(cfg.output)}
 </body>
 </html>
 `
