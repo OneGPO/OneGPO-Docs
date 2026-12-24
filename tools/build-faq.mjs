@@ -7,13 +7,22 @@ import { fileURLToPath } from 'node:url'
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 
 // 页面右下角的 OneGPO 平台助手悬浮挂件，由 WeKnora「发布集成 → 网页嵌入」渠道生成。
+// 只在 HTTP 部署（内网 http://onegpo.lenovo.com:32002）加载：GitHub Pages 走 HTTPS，
+// 直接引 http:// 脚本会被浏览器按混合内容拦截。
 const WIDGET_EMBED = `  <!-- OneGPO 平台助手嵌入挂件：由 WeKnora「发布集成 → 网页嵌入」渠道生成 -->
-  <script src="http://onegpo.lenovo.com:32001/weknora-widget.js"
-          data-channel="2623d1a8-907b-4425-8895-f98cab2604aa"
-          data-token="em_C1DsI4i7xCcRIQdxY7o-llJfkxk6hcgxzdLabpusZV4"
-          data-position="bottom-right"
-          data-primary-color="#e2231a"
-          data-title="AI 客服"></script>`
+  <script>
+    ;(function () {
+      if (location.protocol === 'https:') return
+      var s = document.createElement('script')
+      s.src = 'http://onegpo.lenovo.com:32001/weknora-widget.js'
+      s.dataset.channel = '2623d1a8-907b-4425-8895-f98cab2604aa'
+      s.dataset.token = 'em_C1DsI4i7xCcRIQdxY7o-llJfkxk6hcgxzdLabpusZV4'
+      s.dataset.position = 'bottom-right'
+      s.dataset.primaryColor = '#e2231a'
+      s.dataset.title = 'AI 客服'
+      document.body.appendChild(s)
+    })()
+  </script>`
 
 const escapeHtml = (text) =>
   text
